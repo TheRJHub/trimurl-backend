@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import com.dto.UrlRequest;
 import com.model.UrlMapping;
 import com.service.UrlService;
-
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/api")
 public class UrlController {

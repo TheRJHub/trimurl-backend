@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>URL Shortener</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 28px;
+            color: #4a4a4a;
+        }
+
+        p {
+            margin-bottom: 25px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            margin-bottom: 15px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f1f5ff;
+            border-radius: 8px;
+            word-break: break-all;
+            display: none;
+        }
+
+        .result a {
+            color: #4a67e2;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 25px;
+            color: #eee;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>URL Shortener</h1>
+    <p>Paste your long URL below and get a short link instantly</p>
+
+    <input type="text" id="urlInput" placeholder="Enter long URL here..." />
+
+    <button onclick="shortenUrl()">Shorten URL</button>
+
+    <div class="result" id="resultBox">
+        Short URL:
+        <br>
+        <a href="#" id="shortUrl" target="_blank"></a>
+    </div>
+</div>
+
+<footer>
+    © 2026 Rajat. All rights reserved.
+</footer>
+
+<script>
+    function shortenUrl() {
+        const longUrl = document.getElementById("urlInput").value;
+        const resultBox = document.getElementById("resultBox");
+        const shortUrlEl = document.getElementById("shortUrl");
+
+        if (!longUrl) {
+            alert("Please enter a URL");
+            return;
+        }
+
+        fetch("/getcode", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ originalUrl: longUrl })
+        })
+        .then(response => response.text())
+        .then(data => {
+            shortUrlEl.href = data;
+            shortUrlEl.textContent = data;
+            resultBox.style.display = "block";
+        })
+        .catch(error => {
+            alert("Something went wrong!");
+            console.error(error);
+        });
+    }
+</script>
+
+</body>
+</html>
